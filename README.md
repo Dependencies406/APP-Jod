@@ -4,7 +4,7 @@
 
 ## วางบน GitHub Pages
 1. สร้าง repository ใหม่ (แผนฟรีต้องเป็น Public)
-2. อัปโหลดทุกไฟล์ในโฟลเดอร์นี้ โดยให้ `index.html` อยู่ชั้นนอกสุด และมีโฟลเดอร์ `lib` กับ `icons` ครบ
+2. อัปโหลดทุกไฟล์ในโฟลเดอร์นี้ ให้ครบ 13 ไฟล์ และอยู่ชั้นนอกสุดทั้งหมด
 3. Settings > Pages > Source เลือก "Deploy from a branch" > branch `main` โฟลเดอร์ `/ (root)` > Save
 4. รอสักครู่ จะได้ลิงก์ `https://ชื่อผู้ใช้.github.io/ชื่อ-repo/`
 
@@ -33,6 +33,6 @@
 
 ทดสอบบนคอมพิวเตอร์ต้องเปิดผ่านเว็บเซิร์ฟเวอร์ เช่น Live Server ใน VS Code (ดับเบิลคลิก `index.html` ตรง ๆ จะไม่มีระบบออฟไลน์)
 
-## ไลบรารีใน `lib`
-- jsPDF 4.2.1 (MIT): ประกอบไฟล์ PDF
-- SheetJS 0.18.5 mini (Apache-2.0): สร้างไฟล์ Excel อย่างเดียว ไม่ได้ใช้อ่านไฟล์
+## ไลบรารีที่ใช้
+- `jspdf.umd.min.js` jsPDF 4.2.1 (MIT): ประกอบไฟล์ PDF
+- `xlsx.mini.min.js` SheetJS 0.18.5 mini (Apache-2.0): สร้างไฟล์ Excel อย่างเดียว ไม่ได้ใช้อ่านไฟล์

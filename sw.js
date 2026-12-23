@@ -12,11 +12,11 @@ const FILES = [
   'style.css',
   'app.js',
   'manifest.json',
-  'lib/xlsx.mini.min.js',
-  'lib/jspdf.umd.min.js',
-  'icons/icon-180.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  'xlsx.mini.min.js',
+  'jspdf.umd.min.js',
+  'icon-180.png',
+  'icon-192.png',
+  'icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
