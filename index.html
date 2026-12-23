@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffc933">
+  <meta name="format-detection" content="telephone=no">
+  <title>ค่าใช้จ่ายไซต์งาน</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="ค่าใช้จ่ายไซต์">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- app.js เติมเนื้อหาลงใน 3 ส่วนนี้ -->
+  <header id="header"></header>
+  <main id="main"></main>
+  <nav id="bottom"></nav>
+
+  <!-- หน้าต่างกรอกข้อมูล -->
+  <dialog id="form-dialog" class="sheet">
+    <form id="form" novalidate autocomplete="off"></form>
+  </dialog>
+
+  <!-- หน้าตรวจรายการก่อนบันทึก (ช่องพิมพ์เร็ว) -->
+  <dialog id="preview-dialog" class="full">
+    <div class="full-head">
+      <h2>ตรวจก่อนบันทึก</h2>
+      <button type="button" data-action="close-preview">กลับ</button>
+    </div>
+    <div id="preview-rows" class="full-body"></div>
+    <div class="full-foot">
+      <button type="button" class="primary" data-action="save-preview" id="preview-save"></button>
+    </div>
+  </dialog>
+
+  <!-- หน้าต่างถามยืนยัน / แจ้งข้อความ -->
+  <dialog id="confirm-dialog" class="sheet">
+    <p id="confirm-text"></p>
+    <div class="buttons">
+      <button type="button" id="confirm-no">ยกเลิก</button>
+      <button type="button" id="confirm-yes"></button>
+    </div>
+  </dialog>
+
+  <input type="file" id="restore-file" hidden>
+  <div id="toast" role="status"></div>
+
+  <script src="lib/xlsx.mini.min.js" defer></script>
+  <script src="lib/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

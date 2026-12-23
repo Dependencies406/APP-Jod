@@ -1,0 +1,209 @@
+/* สีหลักของแอป แก้ตรงนี้ที่เดียว */
+:root {
+  --yellow: #ffc933;
+  --ink: #1c211f;
+  --muted: #59615d;
+  --bg: #f1f2ee;
+  --card: #ffffff;
+  --line: #d5d9d2;
+  --red: #b3261e;
+  --green: #17663a;
+  --warn-bg: #fff0c2;
+  --tap: 52px; /* ความสูงปุ่ม */
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.5 -apple-system, "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  /* เว้นที่ให้แถบล่าง */
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 22px; line-height: 1.35; overflow-wrap: anywhere; }
+h2 { font-size: 20px; }
+h3 { font-size: 18px; }
+
+/* ---------- ปุ่มและช่องกรอก ---------- */
+button {
+  min-height: var(--tap);
+  padding: 8px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { opacity: .65; }
+button:disabled { opacity: .4; }
+button.primary { background: var(--ink); color: #fff; }
+button.danger { background: var(--card); color: var(--red); border-color: var(--red); }
+button.danger-fill { background: var(--red); color: #fff; border-color: var(--red); }
+button.wide { width: 100%; }
+
+:focus-visible { outline: 3px solid #2b6cd4; outline-offset: 2px; }
+
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1.5px solid #8a918c;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit; /* ต้องไม่เล็กกว่า 16px ไม่งั้น iPhone จะซูมเอง */
+}
+input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+input::-webkit-date-and-time-value { text-align: left; }
+textarea { display: block; line-height: 1.6; resize: vertical; }
+input[type="checkbox"] { width: 28px; height: 28px; flex: none; margin: 0; accent-color: var(--ink); }
+
+label.field, .field { display: block; }
+.field > span { display: block; margin-bottom: 4px; font-size: 16px; color: var(--muted); }
+
+.buttons { display: flex; gap: 10px; }
+.buttons > * { flex: 1; }
+
+/* ปุ่มเลือกอย่างใดอย่างหนึ่ง เช่น ของ / แรง */
+.choice { display: flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
+.choice label { flex: 1; position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; }
+.choice span {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(var(--tap) - 3px); padding: 0 10px; font-weight: 600;
+}
+.choice input:checked + span { background: var(--ink); color: #fff; }
+.choice input:focus-visible + span { outline: 3px solid #2b6cd4; outline-offset: -5px; }
+
+/* ---------- แถบบน ---------- */
+#header {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 64px;
+  padding: calc(6px + env(safe-area-inset-top)) 16px 6px;
+  background: var(--yellow);
+}
+#header h1 { flex: 1; }
+#header button { background: transparent; border-color: transparent; padding: 8px 10px; flex: none; }
+#header .back { font-size: 30px; line-height: 1; margin-left: -10px; }
+
+/* ---------- เนื้อหา ---------- */
+#main { max-width: 640px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid; gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.empty { padding: 28px 8px; text-align: center; color: var(--muted); }
+.note { font-size: 16px; color: var(--muted); }
+.hint-warn { font-size: 16px; background: var(--warn-bg); padding: 8px 12px; border-radius: 8px; }
+
+/* แถวซ้าย = ชื่อ, ขวา = ยอดเงิน */
+.pair { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.pair > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.pair > :last-child { text-align: right; font-weight: 600; }
+.pair > .money { flex: none; }
+.pair.total { border-top: 1.5px solid var(--ink); padding-top: 10px; font-size: 20px; font-weight: 700; }
+.due { color: var(--red); }
+.over { color: var(--green); }
+.unknown { color: var(--muted); font-weight: 400 !important; }
+
+/* การ์ดไซต์ในหน้าแรก */
+button.site { width: 100%; text-align: left; font-weight: 400; border: 1px solid var(--line); }
+.site h2 { overflow-wrap: anywhere; }
+
+/* รายการจ่าย */
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.list-head { padding: 12px 16px; font-weight: 600; border-bottom: 1px solid var(--line); }
+button.item {
+  display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 14px;
+  text-align: left; font-weight: 400;
+  border: 0; border-radius: 0; border-bottom: 1px solid var(--line); padding: 10px 16px;
+}
+button.item:last-child { border-bottom: 0; }
+.item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.item small { display: block; font-size: 15px; color: var(--muted); }
+.item b { flex: none; font-size: 20px; }
+.tag { display: inline-block; padding: 0 8px; border-radius: 6px; font-size: 14px; font-weight: 600; background: #e3e7e1; color: var(--ink); }
+.tag.labor, .tag.extra { background: var(--yellow); }
+
+/* การรับเงินในการ์ดงาน */
+.payments { border-top: 1px solid var(--line); margin: 0 -16px; }
+.payments button.item { background: transparent; }
+
+/* ติ๊กก่อนส่งออก */
+.check { display: flex; align-items: center; gap: 12px; min-height: var(--tap); }
+
+/* ---------- แถบล่าง ---------- */
+#bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-inner { max-width: 640px; margin: 0 auto; display: flex; }
+.bottom-inner.pad { padding: 12px 16px; }
+.tab { flex: 1; min-height: 64px; border: 0; border-radius: 0; padding: 6px 4px; background: transparent; color: var(--muted); border-top: 4px solid transparent; }
+.tab[aria-current] { color: var(--ink); border-top-color: var(--yellow); font-weight: 700; }
+
+/* ---------- หน้าต่าง ---------- */
+dialog { border: 0; color: var(--ink); background: var(--card); padding: 0; }
+dialog::backdrop { background: rgba(20, 25, 22, .55); }
+
+/* เลื่อนขึ้นจากขอบล่าง ให้นิ้วโป้งกดถึง */
+dialog.sheet {
+  width: 100%; max-width: 640px; max-height: 92vh; max-height: 92dvh;
+  margin: auto auto 0; overflow: auto; overscroll-behavior: contain;
+  border-radius: 18px 18px 0 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+}
+#form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.form-error { color: var(--red); font-weight: 600; }
+#confirm-text { white-space: pre-line; margin-bottom: 18px; overflow-wrap: anywhere; }
+
+dialog.full {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  background: var(--bg);
+}
+dialog.full[open] { display: flex; flex-direction: column; }
+.full-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top)) 16px 6px; background: var(--yellow);
+}
+.full-head button { background: transparent; }
+.full-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 14px 16px; }
+.full-body > .card { max-width: 640px; margin: 0 auto 14px; }
+.full-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+.full-foot button { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
+
+.preview-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.preview-head .note { min-width: 0; overflow-wrap: anywhere; }
+.preview-head button { flex: none; min-height: 44px; padding: 4px 12px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.two input[type="date"] { padding: 8px 6px 8px 10px; font-size: 17px; }
+.warnings { background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; font-size: 16px; font-weight: 600; }
+.warnings:empty { display: none; }
+
+#toast {
+  position: fixed; left: 50%; top: calc(74px + env(safe-area-inset-top)); z-index: 5;
+  transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+  padding: 12px 18px; border-radius: 10px; background: var(--ink); color: #fff;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+#toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
